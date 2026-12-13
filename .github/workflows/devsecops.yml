@@ -53,4 +53,5 @@ jobs:
         run: mvn clean verify
 
       - name: SonarQube analysis
-        run: mvn sonar:sonar
+        run: >
+         mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar
