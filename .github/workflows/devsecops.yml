@@ -52,7 +52,13 @@ jobs:
       - name: Build and run tests
         run: mvn clean verify
 
+      - name: Authenticate with SonarQube Cloud
+        uses: SonarSource/sonarqube-auth-action@v1
+        id: auth
+
       - name: SonarQube analysis
         run: >
-         mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar
-         -Dsonar.organization=melanisankalpana
+          mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar
+          -Dsonar.organization=${{ steps.auth.outputs.organization }}
+          -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
+
